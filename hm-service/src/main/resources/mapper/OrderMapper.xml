@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hmall.mapper.OrderMapper">
+    <select id="selectById" resultType="com.hmall.domain.po.Order">
+        select * from `order` where id = #{id}
+    </select>
+
+    <insert id="insert">
+        insert into `order`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="totalFee != null">total_fee,</if>
+            <if test="paymentType != null">payment_type,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="payTime != null">pay_time,</if>
+            <if test="consignTime != null">consign_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="closeTime != null">close_time,</if>
+            <if test="commentTime != null">comment_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="totalFee != null">#{totalFee},</if>
+            <if test="paymentType != null">#{paymentType},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="payTime != null">#{payTime},</if>
+            <if test="consignTime != null">#{consignTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="closeTime != null">#{closeTime},</if>
+            <if test="commentTime != null">#{commentTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById">
+        update `order`
+        <set>
+            <if test="totalFee != null">total_fee = #{totalFee},</if>
+            <if test="paymentType != null">payment_type = #{paymentType},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+            <if test="consignTime != null">consign_time = #{consignTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="closeTime != null">close_time = #{closeTime},</if>
+            <if test="commentTime != null">comment_time = #{commentTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

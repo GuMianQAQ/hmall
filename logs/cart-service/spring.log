@@ -1,0 +1,47 @@
+22:33:06:723  INFO 25672 --- [main] com.hmall.cart.CartApplication           : Starting CartApplication using Java 17 on LAPTOP-TIPSVKQ9 with PID 25672 (D:\develop\item\hmall\cart-service\target\classes started by Yuuka in D:\develop\item\hmall)
+22:33:06:726 DEBUG 25672 --- [main] com.hmall.cart.CartApplication           : Running with Spring Boot v2.7.12, Spring v5.3.27
+22:33:06:727  INFO 25672 --- [main] com.hmall.cart.CartApplication           : The following 1 profile is active: "local"
+22:33:07:781  INFO 25672 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6577832e-f680-33ab-9f7d-499ffc13f518
+22:33:08:117  INFO 25672 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8082 (http)
+22:33:08:125  INFO 25672 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+22:33:08:125  INFO 25672 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+22:33:08:225  INFO 25672 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+22:33:08:225  INFO 25672 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1444 ms
+22:33:08:866  INFO 25672 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'item-service' URL not provided. Will try picking an instance via load-balancing.
+22:33:09:450  INFO 25672 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+22:33:10:374  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of 81964fef-4235-4b45-a40a-3858d434930d
+22:33:10:430  INFO 25672 --- [main] org.reflections.Reflections              : Reflections took 24 ms to scan 1 urls, producing 3 keys and 6 values 
+22:33:10:454  INFO 25672 --- [main] org.reflections.Reflections              : Reflections took 9 ms to scan 1 urls, producing 4 keys and 9 values 
+22:33:10:461  INFO 25672 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 3 keys and 10 values 
+22:33:10:462  WARN 25672 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+22:33:10:468  INFO 25672 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 1 keys and 5 values 
+22:33:10:477  INFO 25672 --- [main] org.reflections.Reflections              : Reflections took 7 ms to scan 1 urls, producing 1 keys and 7 values 
+22:33:10:483  INFO 25672 --- [main] org.reflections.Reflections              : Reflections took 4 ms to scan 1 urls, producing 2 keys and 8 values 
+22:33:10:484  WARN 25672 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+22:33:10:485  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] RpcClient init label, labels = {module=naming, source=sdk}
+22:33:10:487  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
+22:33:10:487  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
+22:33:10:487  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
+22:33:10:488  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Try to connect to server on start up, server: {serverIp = 'localhost', server main port = 8848}
+22:33:11:948  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Success to connect to server [localhost:8848] on start up, connectionId = 1776695591327_172.18.0.1_45024
+22:33:11:948  INFO 25672 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Notify connected event to listeners.
+22:33:11:949  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
+22:33:11:949  INFO 25672 --- [main] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$992/0x00000008014411e8
+22:33:12:372  INFO 25672 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8082 (http) with context path ''
+22:33:12:523  INFO 25672 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP cart-service 10.195.82.238:8082 register finished
+22:33:12:616  INFO 25672 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+22:33:12:618  INFO 25672 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+22:33:12:636  INFO 25672 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+22:33:12:699  INFO 25672 --- [main] com.hmall.cart.CartApplication           : Started CartApplication in 6.532 seconds (JVM running for 12.078)
+22:33:13:023  INFO 25672 --- [nacos-grpc-client-executor-11] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Receive server push request, request = NotifySubscriberRequest, requestId = 1
+22:33:13:033  INFO 25672 --- [nacos-grpc-client-executor-11] com.alibaba.nacos.common.remote.client   : [81964fef-4235-4b45-a40a-3858d434930d] Ack server push request, request = NotifySubscriberRequest, requestId = 1
+22:33:31:380  WARN 25672 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+22:33:31:380  WARN 25672 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+22:33:31:381  WARN 25672 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+22:33:31:381  WARN 25672 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+22:33:31:665  INFO 25672 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+22:33:31:778  INFO 25672 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+22:33:32:097  INFO 25672 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+22:33:32:097  INFO 25672 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@2a21c76c[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+22:33:32:097  INFO 25672 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1776695591327_172.18.0.1_45024
+22:33:32:102  INFO 25672 --- [SpringApplicationShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@31a56392[Running, pool size = 8, active threads = 0, queued tasks = 0, completed tasks = 23]

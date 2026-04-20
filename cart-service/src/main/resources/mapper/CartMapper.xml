@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hmall.mapper.CartMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into cart
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="itemId != null">item_id,</if>
+            <if test="num != null">num,</if>
+            <if test="name != null">name,</if>
+            <if test="spec != null">spec,</if>
+            <if test="price != null">price,</if>
+            <if test="image != null">image,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="itemId != null">#{itemId},</if>
+            <if test="num != null">#{num},</if>
+            <if test="name != null">#{name},</if>
+            <if test="spec != null">#{spec},</if>
+            <if test="price != null">#{price},</if>
+            <if test="image != null">#{image},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById">
+        update cart
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="itemId != null">item_id = #{itemId},</if>
+            <if test="num != null">num = #{num},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="spec != null">spec = #{spec},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="image != null">image = #{image},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from cart where id = #{id}
+    </delete>
+
+    <select id="selectByUserId" resultType="com.hmall.domain.po.Cart">
+        select * from cart where user_id = #{userId}
+    </select>
+
+    <select id="countByUserId" resultType="int">
+        select count(1) from cart where user_id = #{userId}
+    </select>
+
+    <select id="countByUserIdAndItemId" resultType="int">
+        select count(1) from cart where user_id = #{userId} and item_id = #{itemId}
+    </select>
+
+    <delete id="deleteByUserIdAndItemIds">
+        delete from cart where user_id = #{userId} and item_id in
+        <foreach collection="itemIds" item="itemId" open="(" close=")" separator=",">
+            #{itemId}
+        </foreach>
+    </delete>
+
+    <update id="updateNum">
+        UPDATE cart SET num = num + 1 WHERE user_id = #{userId} AND item_id = #{itemId}
+    </update>
+</mapper>

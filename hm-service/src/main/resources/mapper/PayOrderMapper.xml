@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hmall.mapper.PayOrderMapper">
+    <select id="selectById" resultType="com.hmall.domain.po.PayOrder">
+        select * from pay_order where id = #{id}
+    </select>
+
+    <select id="selectByBizOrderNo" resultType="com.hmall.domain.po.PayOrder">
+        select * from pay_order where biz_order_no = #{bizOrderNo}
+    </select>
+
+    <insert id="insert">
+        insert into pay_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="bizOrderNo != null">biz_order_no,</if>
+            <if test="payOrderNo != null">pay_order_no,</if>
+            <if test="bizUserId != null">biz_user_id,</if>
+            <if test="payChannelCode != null">pay_channel_code,</if>
+            <if test="amount != null">amount,</if>
+            <if test="payType != null">pay_type,</if>
+            <if test="status != null">status,</if>
+            <if test="expandJson != null">expand_json,</if>
+            <if test="resultCode != null">result_code,</if>
+            <if test="resultMsg != null">result_msg,</if>
+            <if test="paySuccessTime != null">pay_success_time,</if>
+            <if test="payOverTime != null">pay_over_time,</if>
+            <if test="qrCodeUrl != null">qr_code_url,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="creater != null">creater,</if>
+            <if test="updater != null">updater,</if>
+            <if test="isDelete != null">is_delete,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="bizOrderNo != null">#{bizOrderNo},</if>
+            <if test="payOrderNo != null">#{payOrderNo},</if>
+            <if test="bizUserId != null">#{bizUserId},</if>
+            <if test="payChannelCode != null">#{payChannelCode},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="payType != null">#{payType},</if>
+            <if test="status != null">#{status},</if>
+            <if test="expandJson != null">#{expandJson},</if>
+            <if test="resultCode != null">#{resultCode},</if>
+            <if test="resultMsg != null">#{resultMsg},</if>
+            <if test="paySuccessTime != null">#{paySuccessTime},</if>
+            <if test="payOverTime != null">#{payOverTime},</if>
+            <if test="qrCodeUrl != null">#{qrCodeUrl},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="creater != null">#{creater},</if>
+            <if test="updater != null">#{updater},</if>
+            <if test="isDelete != null">#{isDelete},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById">
+        update pay_order
+        <set>
+            <if test="bizOrderNo != null">biz_order_no = #{bizOrderNo},</if>
+            <if test="payOrderNo != null">pay_order_no = #{payOrderNo},</if>
+            <if test="bizUserId != null">biz_user_id = #{bizUserId},</if>
+            <if test="payChannelCode != null">pay_channel_code = #{payChannelCode},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="payType != null">pay_type = #{payType},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="expandJson != null">expand_json = #{expandJson},</if>
+            <if test="resultCode != null">result_code = #{resultCode},</if>
+            <if test="resultMsg != null">result_msg = #{resultMsg},</if>
+            <if test="paySuccessTime != null">pay_success_time = #{paySuccessTime},</if>
+            <if test="payOverTime != null">pay_over_time = #{payOverTime},</if>
+            <if test="qrCodeUrl != null">qr_code_url = #{qrCodeUrl},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="creater != null">creater = #{creater},</if>
+            <if test="updater != null">updater = #{updater},</if>
+            <if test="isDelete != null">is_delete = #{isDelete},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateSuccess">
+        update pay_order
+        set status = #{status},
+            pay_success_time = #{successTime}
+        where id = #{id}
+          and status in (#{notCommit}, #{waitBuyerPay})
+    </update>
+</mapper>

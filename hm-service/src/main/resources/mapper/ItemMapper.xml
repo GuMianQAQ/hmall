@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hmall.mapper.ItemMapper">
+    <select id="selectById" resultType="com.hmall.domain.po.Item">
+        select * from item where id = #{id}
+    </select>
+
+    <select id="selectByIds" resultType="com.hmall.domain.po.Item">
+        select * from item where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="selectPage" resultType="com.hmall.domain.po.Item">
+        select * from item
+        <if test="orderBy != null and orderBy != ''">
+            order by ${orderBy}
+        </if>
+    </select>
+
+    <select id="searchPage" resultType="com.hmall.domain.po.Item">
+        select * from item
+        where status = 1
+        <if test="key != null and key != ''">
+            and name like concat('%', #{key}, '%')
+        </if>
+        <if test="brand != null and brand != ''">
+            and brand = #{brand}
+        </if>
+        <if test="category != null and category != ''">
+            and category = #{category}
+        </if>
+        <if test="maxPrice != null">
+            and price between #{minPrice} and #{maxPrice}
+        </if>
+        <if test="orderBy != null and orderBy != ''">
+            order by ${orderBy}
+        </if>
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="price != null">price,</if>
+            <if test="stock != null">stock,</if>
+            <if test="image != null">image,</if>
+            <if test="category != null">category,</if>
+            <if test="brand != null">brand,</if>
+            <if test="spec != null">spec,</if>
+            <if test="sold != null">sold,</if>
+            <if test="commentCount != null">comment_count,</if>
+            <if test="isAD != null">isAD,</if>
+            <if test="status != null">status,</if>
+            <if test="creater != null">creater,</if>
+            <if test="updater != null">updater,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="price != null">#{price},</if>
+            <if test="stock != null">#{stock},</if>
+            <if test="image != null">#{image},</if>
+            <if test="category != null">#{category},</if>
+            <if test="brand != null">#{brand},</if>
+            <if test="spec != null">#{spec},</if>
+            <if test="sold != null">#{sold},</if>
+            <if test="commentCount != null">#{commentCount},</if>
+            <if test="isAD != null">#{isAD},</if>
+            <if test="status != null">#{status},</if>
+            <if test="creater != null">#{creater},</if>
+            <if test="updater != null">#{updater},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById">
+        update item
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="category != null">category = #{category},</if>
+            <if test="brand != null">brand = #{brand},</if>
+            <if test="spec != null">spec = #{spec},</if>
+            <if test="sold != null">sold = #{sold},</if>
+            <if test="commentCount != null">comment_count = #{commentCount},</if>
+            <if test="isAD != null">isAD = #{isAD},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="creater != null">creater = #{creater},</if>
+            <if test="updater != null">updater = #{updater},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from item where id = #{id}
+    </delete>
+
+    <update id="updateStock">
+        UPDATE item SET stock = stock - #{num} WHERE id = #{itemId}
+    </update>
+</mapper>
