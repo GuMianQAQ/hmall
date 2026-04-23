@@ -3,6 +3,7 @@ package com.hmall.service.impl;
 import com.hmall.common.exception.BadRequestException;
 import com.hmall.common.exception.BizIllegalException;
 import com.hmall.common.exception.ForbiddenException;
+import com.hmall.common.utils.UserContext;
 import com.hmall.config.JwtProperties;
 import com.hmall.domain.dto.LoginFormDTO;
 import com.hmall.domain.po.User;
@@ -10,23 +11,32 @@ import com.hmall.domain.vo.UserLoginVO;
 import com.hmall.enums.UserStatus;
 import com.hmall.mapper.UserMapper;
 import com.hmall.service.IUserService;
-import com.hmall.common.utils.UserContext;
 import com.hmall.utils.JwtTool;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class UserServiceImpl implements IUserService {
+
+    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
 
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtTool jwtTool;
     private final JwtProperties jwtProperties;
+
+    public UserServiceImpl(UserMapper userMapper,
+                           PasswordEncoder passwordEncoder,
+                           JwtTool jwtTool,
+                           JwtProperties jwtProperties) {
+        this.userMapper = userMapper;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtTool = jwtTool;
+        this.jwtProperties = jwtProperties;
+    }
 
     @Override
     public UserLoginVO login(LoginFormDTO loginDTO) {
