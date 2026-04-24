@@ -1,6 +1,8 @@
 D:\develop\item\hmall\hm-gateway\src\main\java\com\hmall\config\JwtProperties.java
 D:\develop\item\hmall\hm-gateway\src\main\java\com\hmall\filter\AuthGlobalFilter.java
 D:\develop\item\hmall\hm-gateway\src\main\java\com\hmall\config\AuthProperties.java
+D:\develop\item\hmall\hm-gateway\src\main\java\com\hmall\route\NacosDynamicRouteService.java
 D:\develop\item\hmall\hm-gateway\src\main\java\com\hmall\GatewayApplication.java
 D:\develop\item\hmall\hm-gateway\src\main\java\com\hmall\config\SecurityConfig.java
 D:\develop\item\hmall\hm-gateway\src\main\java\com\hmall\util\JwtTool.java
+D:\develop\item\hmall\hm-gateway\src\main\java\com\hmall\config\DynamicRouteProperties.java

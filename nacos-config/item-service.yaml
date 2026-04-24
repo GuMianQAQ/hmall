@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${hm.db.host}:3307/hm-item?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+
+knife4j:
+  openapi:
+    title: 商品服务接口文档
+    description: 商品服务接口文档
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.hmall.controller

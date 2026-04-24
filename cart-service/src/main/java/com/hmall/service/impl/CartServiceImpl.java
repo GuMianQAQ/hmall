@@ -7,6 +7,7 @@ import com.hmall.common.exception.BizIllegalException;
 import com.hmall.common.utils.BeanUtils;
 import com.hmall.common.utils.CollUtils;
 import com.hmall.common.utils.UserContext;
+import com.hmall.config.CartProperties;
 import com.hmall.domain.dto.CartFormDTO;
 import com.hmall.domain.po.Cart;
 import com.hmall.domain.vo.CartVO;
@@ -28,6 +29,7 @@ public class CartServiceImpl implements ICartService {
 
     private final CartMapper cartMapper;
     private final ItemClient itemClient;
+    private final CartProperties cartProperties;
 
     @Override
     public void addItem2Cart(CartFormDTO cartFormDTO) {
@@ -101,8 +103,10 @@ public class CartServiceImpl implements ICartService {
 
     private void checkCartsFull(Long userId) {
         int count = cartMapper.countByUserId(userId);
-        if (count >= 10) {
-            throw new BizIllegalException(StrUtil.format("用户购物车课程不能超过{}", 10));
+        int maxAmount = cartProperties.getMaxAmount() == null || cartProperties.getMaxAmount() <= 0
+                ? 10 : cartProperties.getMaxAmount();
+        if (count >= maxAmount) {
+            throw new BizIllegalException(StrUtil.format("购物车已满，最大数量为 {}", maxAmount));
         }
     }
 

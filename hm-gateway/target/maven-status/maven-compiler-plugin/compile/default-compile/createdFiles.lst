@@ -1,6 +1,10 @@
 com\hmall\filter\AuthGlobalFilter.class
 com\hmall\GatewayApplication.class
+com\hmall\route\NacosDynamicRouteService.class
+com\hmall\route\NacosDynamicRouteService$2.class
+com\hmall\config\DynamicRouteProperties.class
 com\hmall\config\JwtProperties.class
 com\hmall\config\SecurityConfig.class
 com\hmall\config\AuthProperties.class
+com\hmall\route\NacosDynamicRouteService$1.class
 com\hmall\util\JwtTool.class

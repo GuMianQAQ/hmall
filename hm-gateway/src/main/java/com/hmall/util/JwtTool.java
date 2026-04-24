@@ -23,7 +23,8 @@ public class JwtTool {
     /**
      * 创建 access-token
      *
-     * @param userDTO 用户信息
+     * @param userId 用户id
+     * @param ttl 过期时间
      * @return access-token
      */
     public String createToken(Long userId, Duration ttl) {

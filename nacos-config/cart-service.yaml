@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${hm.db.host}:3307/hm-cart?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+
+knife4j:
+  openapi:
+    title: 购物车服务接口文档
+    description: 购物车服务接口文档
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.hmall.controller
