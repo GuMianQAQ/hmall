@@ -106,7 +106,7 @@ public class CartServiceImpl implements ICartService {
         int maxAmount = cartProperties.getMaxAmount() == null || cartProperties.getMaxAmount() <= 0
                 ? 10 : cartProperties.getMaxAmount();
         if (count >= maxAmount) {
-            throw new BizIllegalException(StrUtil.format("购物车已满，最大数量为 {}", maxAmount));
+            throw new BizIllegalException(StrUtil.format("璐墿杞﹀凡婊★紝鏈€澶ф暟閲忎负 {}", maxAmount));
         }
     }
 

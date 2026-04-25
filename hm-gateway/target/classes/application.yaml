@@ -10,6 +10,16 @@ spring:
         username: nacos
         password: nacos
         fail-fast: false
+    sentinel:
+      transport:
+        dashboard: 127.0.0.1:8090
+      eager: true
+      http-method-specify: true
+      scg:
+        fallback:
+          mode: response
+          response-status: 429
+          response-body: '{"code":429,"msg":"Too many requests"}'
   profiles:
     active: local
 hm:

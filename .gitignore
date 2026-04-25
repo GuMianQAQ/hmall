@@ -2,8 +2,10 @@
 /cart-service/target/
 /hm-api/target/
 /hm-common/target/
-/hm-service/target/
+/hm-service
 /item-service/target/
 /pay-service/target/
 /trade-service/target/
 /user-service/target/
+/logs
+nacos-config
