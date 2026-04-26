@@ -22,6 +22,9 @@ spring:
           - data-id: hmall-common.yaml
             group: DEFAULT_GROUP
             refresh: true
+          - data-id: shared-seata.yaml
+            group: DEFAULT_GROUP
+            refresh: true
         extension-configs:
           - data-id: item-service.yaml
             group: DEFAULT_GROUP

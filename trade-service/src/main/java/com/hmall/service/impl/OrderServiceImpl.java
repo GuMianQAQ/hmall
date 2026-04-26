@@ -12,6 +12,7 @@ import com.hmall.domain.po.OrderDetail;
 import com.hmall.mapper.OrderMapper;
 import com.hmall.service.IOrderDetailService;
 import com.hmall.service.IOrderService;
+import io.seata.spring.annotation.GlobalTransactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,7 +46,7 @@ public class OrderServiceImpl implements IOrderService {
     }
 
     @Override
-    @Transactional
+    @GlobalTransactional
     public Long createOrder(OrderFormDTO orderFormDTO) {
         Order order = new Order();
         List<OrderDetailDTO> detailDTOS = orderFormDTO.getDetails();
