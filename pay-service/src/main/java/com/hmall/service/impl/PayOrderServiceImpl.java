@@ -2,8 +2,8 @@ package com.hmall.service.impl;
 
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
-import com.hmall.api.client.TradeClient;
 import com.hmall.api.client.UserClient;
+import com.hmall.api.mq.PayMqConstants;
 import com.hmall.common.exception.BizIllegalException;
 import com.hmall.common.utils.BeanUtils;
 import com.hmall.domain.dto.PayApplyDTO;
@@ -13,8 +13,11 @@ import com.hmall.enums.PayStatus;
 import com.hmall.mapper.PayOrderMapper;
 import com.hmall.service.IPayOrderService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.time.LocalDateTime;
 
@@ -26,7 +29,7 @@ public class PayOrderServiceImpl implements IPayOrderService {
 
     private final PayOrderMapper payOrderMapper;
     private final UserClient userClient;
-    private final TradeClient tradeClient;
+    private final RabbitTemplate rabbitTemplate;
 
     @Override
     public String applyPayOrder(PayApplyDTO applyDTO) {
@@ -46,7 +49,20 @@ public class PayOrderServiceImpl implements IPayOrderService {
         if (!success) {
             throw new BizIllegalException("trade already closed or paid");
         }
-        tradeClient.markOrderPaySuccess(po.getBizOrderNo());
+        notifyTradePaySuccess(po.getBizOrderNo());
+    }
+
+    private void notifyTradePaySuccess(Long orderId) {
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                rabbitTemplate.convertAndSend(
+                        PayMqConstants.PAY_DIRECT_EXCHANGE,
+                        PayMqConstants.PAY_SUCCESS_ROUTING_KEY,
+                        orderId.toString()
+                );
+            }
+        });
     }
 
     public boolean markPayOrderSuccess(Long id, LocalDateTime successTime) {

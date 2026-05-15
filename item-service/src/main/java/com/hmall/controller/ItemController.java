@@ -60,7 +60,9 @@ public class ItemController {
     public void updateItem(@RequestBody ItemDTO item) {
         item.setStatus(null);
         itemService.updateById(BeanUtils.copyBean(item, Item.class));
+
     }
+
 
     @ApiOperation("根据id删除商品")
     @DeleteMapping("{id}")

@@ -1,10 +1,11 @@
 package com.hmall.service.impl;
 
 import cn.hutool.core.util.IdUtil;
-import com.hmall.api.client.CartClient;
 import com.hmall.api.client.ItemClient;
 import com.hmall.api.dto.ItemDTO;
+import com.hmall.api.dto.OrderCreateMessageDTO;
 import com.hmall.api.dto.OrderDetailDTO;
+import com.hmall.api.mq.PayMqConstants;
 import com.hmall.common.exception.BadRequestException;
 import com.hmall.domain.dto.OrderFormDTO;
 import com.hmall.domain.po.Order;
@@ -14,8 +15,8 @@ import com.hmall.service.IOrderDetailService;
 import com.hmall.service.IOrderService;
 import io.seata.spring.annotation.GlobalTransactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ public class OrderServiceImpl implements IOrderService {
     private final OrderMapper orderMapper;
     private final ItemClient itemClient;
     private final IOrderDetailService detailService;
-    private final CartClient cartClient;
+    private final RabbitTemplate rabbitTemplate;
 
     @Override
     public Order getById(Long id) {
@@ -71,9 +72,20 @@ public class OrderServiceImpl implements IOrderService {
         List<OrderDetail> details = buildDetails(order.getId(), items, itemNumMap);
         detailService.saveBatch(details);
 
-        cartClient.deleteByItemIdsAndUser(itemIds, MOCK_USER_ID);
         itemClient.deductStock(detailDTOS);
+        notifyCartClear(MOCK_USER_ID, detailDTOS);
         return order.getId();
+    }
+
+    private void notifyCartClear(Long userId, List<OrderDetailDTO> details) {
+        OrderCreateMessageDTO message = new OrderCreateMessageDTO();
+        message.setUserId(userId);
+        message.setDetails(details);
+        rabbitTemplate.convertAndSend(
+                PayMqConstants.TRADE_TOPIC_EXCHANGE,
+                PayMqConstants.ORDER_CREATE_ROUTING_KEY,
+                message
+        );
     }
 
     @Override
